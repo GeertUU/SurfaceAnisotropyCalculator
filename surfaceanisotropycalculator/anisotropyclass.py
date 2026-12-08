@@ -627,7 +627,7 @@ class MeshCalculator(MeshCalculator_legacy):
         # Now process only valid faces
         pn_batch = np.zeros((len(valid_faces), 3), dtype=np.double)
         
-        CythonFunctions.getnormals(valid_faces, v, pn_batch)
+        CythonFunctions.getnormals(valid_faces, self.verteces, pn_batch)
         
         # Filter out zero-area faces
         zero_area_mask = ~np.all(pn_batch == 0, axis=1)
@@ -647,7 +647,7 @@ class MeshCalculator(MeshCalculator_legacy):
         
         fneighbors = [set() for _ in fs]
         #create dataframe for vertices
-        self.v = pd.DataFrame(v, columns=["x","y","z"])
+        self.v = pd.DataFrame(self.verteces, columns=["x","y","z"])
         self.v["faces"] = vfaces
         self.v["neighbors"] = vneighbors
 
