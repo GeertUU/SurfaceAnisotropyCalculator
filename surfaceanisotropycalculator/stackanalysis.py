@@ -99,9 +99,9 @@ def MeshFromFile(filename, legacy=False):
     v, f = igl.read_triangle_mesh(filename)
     nv, _, _, nf = igl.remove_duplicate_vertices(v, f, 1e-7)
     if legacy:
-        mesh = MeshCalculator_legacy(v, f)
+        mesh = MeshCalculator_legacy(nv, nf)
     else:
-        mesh = MeshCalculator(v, f)
+        mesh = MeshCalculator(nv, nf)
     mesh.filename = filename
     return mesh
 
